@@ -1,0 +1,12 @@
+{
+  "version": "phase23-prospective-references-v1",
+  "activated_at": "2026-11-28T18:12:29+00:00",
+  "phase20_cohort": "phase20-prospective-hybrid-v1",
+  "horizons": [20, 40],
+  "cost_bps": [40, 75, 150],
+  "benchmarks": ["IWM", "SPY"],
+  "control": {"market_cap_ratio": 2.0, "median_dollar_volume_ratio": 2.0, "volatility_ratio": 1.5, "maximum_candidates": 32},
+  "capital": "One new equal-weight daily sleeve of at most 1/horizon net asset value and at most one active slot per issuer. Unselected or unavailable slots remain cash; no sizing by strength, no leverage and no reuse of censored slots.",
+  "random": "Fixed SHA-256 order before entry, one same-day draw per comparison arm and horizon with as many slots as actual paired pre-entry advance-diligence decisions. No redraws.",
+  "episode": "Match exact catalyst anchors against earlier registered events for the same issuer over 45 calendar days. Independently cap overlapping issuer exposure. Retain every original event and all decisions."
+}

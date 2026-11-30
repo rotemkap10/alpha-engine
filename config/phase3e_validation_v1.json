@@ -1,0 +1,29 @@
+{
+  "version": "phase3e.enrichment.v1",
+  "holdout_start": "2023-01-01",
+  "sampling": {
+    "years": [2020, 2021, 2022],
+    "issuers_per_year_and_volume_stratum": 4,
+    "salt": "phase3e.enrichment.v1.archive",
+    "universe": "Phase 1D retained common stocks. Four distinct securities per year in each of the zero-volume and positive-volume strata, ordered by salted stable hashes. No return, price level, or investment result enters selection."
+  },
+  "reference_cases": {
+    "actions": ["phase3c_pilot_v1.json", "phase3d_action_cases_v1.json"],
+    "public_release_evidence": ["phase3c_release_evidence_v1.json", "phase3d_public_evidence_v1.json"]
+  },
+  "extra_cases": [
+    {"id":"hertz_nyse_otc","type":"exchange_delisting_and_otc","symbols":["HTZ","HTZGQ"],"effective":"2020-11-10","reference":"https://www.sec.gov/Archives/edgar/data/47129/000165785321000006/htz-20201231.htm"},
+    {"id":"hertz_reorganization","type":"terminal_cash_stock_warrants_or_rights","symbols":["HTZGQ","HTZ"],"effective":"2021-06-30","reference":"https://www.sec.gov/Archives/edgar/data/47129/000165785322000012/htz-20211231.htm"},
+    {"id":"jcp_nyse_otc","type":"exchange_suspension_and_otc","symbols":["JCP","JCPNQ"],"effective":"2020-05-18","reference":"https://www.sec.gov/Archives/edgar/data/1166126/000119312520150162/d926894d8k.htm"},
+    {"id":"ibm_earnings_basis","type":"issuer_eps_and_announcement","symbols":["IBM"],"effective":"2022-10-19","fiscal_period":"2022-09-30","reference":"https://newsroom.ibm.com/2022-10-19-IBM-RELEASES-THIRD-QUARTER-RESULTS?aspdf=1"}
+  ],
+  "probe_requests": {
+    "alpha_vantage_max": 16,
+    "eodhd_max": 4,
+    "bytes_per_response": 3145728,
+    "max_attempts_per_request": 1,
+    "alpha_functions": ["LISTING_STATUS", "EARNINGS", "EARNINGS_ESTIMATES", "DIVIDENDS", "SPLITS"],
+    "eodhd_symbols": ["AAPL.US", "MSFT.US", "TSLA.US"],
+    "persist": "Keep only audit metrics and response hashes. No vendor raw rows or private token URLs."
+  }
+}

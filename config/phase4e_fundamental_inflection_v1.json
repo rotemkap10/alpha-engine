@@ -1,0 +1,42 @@
+{
+  "version": "phase4e.fundamental_inflection.v1",
+  "registered_local_date": "2026-11-26",
+  "development_start": "2020-01-01",
+  "holdout_exclusive": "2023-01-01",
+  "decision": "first XNYS session of each calendar month at 08:30 New York time",
+  "filing_latency": "Use independently observed public availability where supplied. Otherwise retain original indexed filing date plus one New York calendar day as a date proxy only.",
+  "signal_components": [
+    "change_in_year_over_year_revenue_growth",
+    "year_over_year_operating_margin_change",
+    "year_over_year_free_cash_flow_margin_change"
+  ],
+  "fundamental_score": "mean of three within-month cross-sectional midrank percentiles",
+  "max_calendar_days_since_financial_availability": 100,
+  "prior_price_lookback_sessions": 60,
+  "prior_price_basis": "economically comparable cumulative total return relative to IWM through the preceding session",
+  "price_and_score_sort": "independent within-month median cuts, ties at either median excluded from corner contrasts",
+  "universe": "dated US common issue and historical universe membership, with advisory current-cohort results reported as incidence only",
+  "minimum_prior_close_usd": 5,
+  "minimum_60_session_vendor_median_dollar_volume_usd": 1000000,
+  "entry_delay_sessions": 1,
+  "holding_sessions": 60,
+  "maturity_delay_sessions": 1,
+  "outcome": "security total return minus same-date IWM total return, matched opening conventions",
+  "primary_contrast": "(strong fundamental weak price - strong fundamental strong price) - (weak fundamental weak price - weak fundamental strong price)",
+  "controls": [
+    "strong versus weak fundamentals aggregated across price bins",
+    "strong fundamental weak price versus weak fundamental weak price",
+    "weak versus strong prior price aggregated across fundamental bins"
+  ],
+  "costs_round_trip_bps": [40, 75, 150],
+  "minimum_economic_increment_bps": 100,
+  "readiness_minimum_monthly_dates": 30,
+  "readiness_minimum_issuers": 30,
+  "readiness_minimum_occupied_holding_blocks": 8,
+  "minimum_names_per_corner_per_date": 5,
+  "planning_power": 0.8,
+  "resampling_block_sessions": [60, 120],
+  "bootstrap_replicates": 1599,
+  "bootstrap_seed": 4205,
+  "outcomes_must_be_locked_until_readiness_passes": true
+}

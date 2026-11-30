@@ -1,0 +1,65 @@
+{
+  "version": "phase24b-exploratory-v1",
+  "role": "Separate exploratory trial using development magnitudes. Phase 24 remains blocked. No deployment, model promotion, independent validation or directional forecasts.",
+  "original_roster_events": 25809,
+  "maximum_events": 30000,
+  "exclusive_outcome_boundary": "2023-01-01",
+  "target": "Unchanged Phase 24 absolute issuer-minus-IWM log close-to-close difference. Next XNYS open is the conservative maturity. Stop on any roster or numerical target mismatch.",
+  "evaluation_quarters": ["2021Q1", "2021Q2", "2021Q3", "2021Q4", "2022Q1", "2022Q2", "2022Q3", "2022Q4"],
+  "embargo_sessions": 1,
+  "calibration_sessions": 42,
+  "minimum_fit_rows": 1000,
+  "minimum_calibration_rows": 200,
+  "volatility_bins": [0.3333333333333333, 0.6666666666666666],
+  "annualized_iwm_volatility_regimes": [0.15, 0.25],
+  "quantiles": [0.10, 0.50, 0.90],
+  "normal_absolute_multipliers": [0.12566134685507416, 0.6744897501960817, 1.6448536269514722],
+  "target_floor": 0.0005,
+  "feature_groups": {
+    "volatility": ["vol_excess", "vol_excess5", "vol_asset", "vol_idio", "vol_down", "vol_market"],
+    "technical": ["range", "momentum", "log1p_volume", "log1p_dollar_volume"],
+    "filing": ["form_8k", "form_10k", "after_close", "non_session"],
+    "issuer_history": ["issuer_prior_median", "issuer_prior_count", "issuer_prior_missing"],
+    "regime": ["low_vol_regime", "high_vol_regime"]
+  },
+  "issuer_history": {"minimum_count": 2, "maximum_count": 8},
+  "omitted_inputs": "Peer distributions lack a dated economic peer registry. Size and VWAP outside the comparable Phase 24 input set. No textual understanding or revised financial data.",
+  "transform": "Proper training only. Median impute, clip continuous columns at training 1st and 99th percentiles, scale all columns. Keep binary and bounded categorical history counts unclipped. Fit to log(magnitude + target_floor).",
+  "minimum_empirical_cell": 50,
+  "minimum_interval_cell": 150,
+  "models": {
+    "A": "Normal absolute quantiles times trailing 20-session excess volatility",
+    "B": "Empirical quantiles by proper-training volatility tercile and form, then tercile, then pooled",
+    "C": "Fixed ridge points with pooled held-back log-residual intervals",
+    "D": "One fixed XGBoost specification with pooled held-back log-residual intervals",
+    "E": "C median with held-back log-residual quantiles by proper-training volatility tercile, falling back to pooled"
+  },
+  "fit": {
+    "ridge_l2_per_observation": 0.05,
+    "xgboost_version": "3.4.1",
+    "xgboost_rounds": 96,
+    "xgboost_parameters": {
+      "objective": "reg:squarederror", "tree_method": "hist", "max_depth": 3, "eta": 0.04,
+      "min_child_weight": 40, "lambda": 4, "subsample": 0.85, "colsample_bytree": 0.9,
+      "max_bin": 64, "seed": 241128, "nthread": 1, "verbosity": 0
+    }
+  },
+  "ablations": {
+    "volatility_only": ["volatility"],
+    "without_filing": ["volatility", "technical", "issuer_history", "regime"],
+    "without_issuer_history": ["volatility", "technical", "filing", "regime"],
+    "without_missing_flag": ["volatility", "technical", "filing", "issuer_history", "regime"],
+    "without_technical": ["volatility", "filing", "issuer_history", "regime"],
+    "without_regime": ["volatility", "technical", "filing", "issuer_history"]
+  },
+  "diagnostics": {
+    "seed": 241128, "bootstrap_draws": 1500, "calendar_block_sessions": 21,
+    "permutation_draws": 3, "permutation_block": "Target ISO week, joint within a feature group",
+    "tail": "High-magnitude subgroup fixed at the fold's proper-training 90th percentile",
+    "interaction": "Training volatility tercile crossed with earnings 8-K versus periodic form. Compare D and C out-of-sample only.",
+    "comparison_pairs": [["A", "C"], ["B", "C"], ["A", "D"], ["B", "D"], ["C", "D"]],
+    "inference": "Paired episode means and date-balanced sensitivity. Crossed issuer and 21-session exponential block weights. Group and ablation ranges descriptive without multiplicity adjustment.",
+    "practical_mae_bp": 10, "practical_relative_mae_fraction": 0.05
+  },
+  "resource_budget": {"duckdb_threads": 1, "duckdb_memory_mib": 512, "duckdb_scratch_mib": 768, "minimum_free_gib": 20, "paid_calls": 0}
+}

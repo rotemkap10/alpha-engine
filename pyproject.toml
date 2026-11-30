@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alpha_engine"
+version = "0.1.0"
+description = "Event-driven quantitative research and machine learning engine"
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "duckdb==1.4.4",
+    "exchange-calendars==4.13.1",
+    "numpy==2.5.5",
+    "pandas==3.1.1",
+    "polars==1.38.1",
+    "pyarrow==23.0.1",
+    "PyYAML==6.0.3",
+]
+
+[project.optional-dependencies]
+yahoo = ["yfinance==1.0"]
+test = ["pytest==9.0.1"]
+research = ["xgboost==3.4.1", "scipy>=1.15,<2"]
+
+[project.scripts]
+alpha-engine = "alpha_engine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+alpha_engine = ["data/*.sql", "features/phase3a_protocol_v1.json", "features/phase3b_linear_v1.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["live: opt-in real data tests requiring provider authorization or contact"]

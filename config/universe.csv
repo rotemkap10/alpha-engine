@@ -1,0 +1,13 @@
+security_id,ticker,yahoo_symbol,name,exchange,cik,sector,security_type,benchmark,listing_date,delisting_date
+seed-aapl,AAPL,AAPL,Apple Inc.,XNAS,320193,Information Technology,common_stock,false,,
+seed-jpm,JPM,JPM,JPMorgan Chase & Co.,XNYS,19617,Financials,common_stock,false,,
+seed-cop,COP,COP,ConocoPhillips,XNYS,1163165,Energy,common_stock,false,,
+seed-unh,UNH,UNH,UnitedHealth Group Incorporated,XNYS,731766,Health Care,common_stock,false,,
+seed-cat,CAT,CAT,Caterpillar Inc.,XNYS,18230,Industrials,common_stock,false,,
+seed-pg,PG,PG,The Procter & Gamble Company,XNYS,80424,Consumer Staples,common_stock,false,,
+seed-deck,DECK,DECK,Deckers Outdoor Corporation,XNYS,910521,Consumer Discretionary,common_stock,false,,
+seed-crox,CROX,CROX,"Crocs, Inc.",XNAS,1334036,Consumer Discretionary,common_stock,false,,
+seed-elf,ELF,ELF,"e.l.f. Beauty, Inc.",XNYS,1600033,Consumer Staples,common_stock,false,,
+seed-matx,MATX,MATX,"Matson, Inc.",XNYS,3453,Industrials,common_stock,false,,
+seed-spy,SPY,SPY,State Street SPDR S&P 500 ETF Trust,ARCX,,,etf,true,,
+seed-iwm,IWM,IWM,iShares Russell 2000 Index Fund,ARCX,,,etf,true,,

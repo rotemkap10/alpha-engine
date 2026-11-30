@@ -1,0 +1,36 @@
+{
+  "version": "phase5a.research.v1",
+  "development_start": "2020-01-01",
+  "holdout_exclusive": "2023-01-01",
+  "standard_horizons": [5, 20, 60, 90],
+  "universe_minimum_previous_sessions": 20,
+  "benchmark_horizon": 63,
+  "entry_delay_sessions": 1,
+  "comparators": ["SPY", "IWM"],
+  "cost_bps": [0, 40, 75, 150],
+  "momentum": {
+    "version": "phase5a.momentum.conditional_price.v1",
+    "lookback_sessions": 252,
+    "skip_sessions": 21,
+    "holding_sessions": 63,
+    "primary": "equal-date monthly Spearman IC of frozen screened 252/21 price momentum vs split-adjusted opening-price return",
+    "minimum_names_per_month": 20,
+    "minimum_months": 24,
+    "minimum_issuers": 30,
+    "minimum_disjoint_holds": 8,
+    "block_sessions": [63, 126],
+    "bootstrap_replicates": 1000,
+    "bootstrap_seed": 17021
+  },
+  "text": {
+    "version": "phase5a.text.demand_change.v1",
+    "horizon_sessions": 60,
+    "pilot_pairs": 20,
+    "minimum_dated_events": 160,
+    "minimum_issuers": 40,
+    "minimum_disjoint_holds": 8,
+    "minimum_events_per_direction": 30,
+    "hypothesis": "An explicitly quantified year-over-year change in comparable operating demand or backlog in an inserted or replaced MD&A passage has the same signed association with 60-session IWM-relative split-adjusted opening-price changes.",
+    "outcomes_authorized": false
+  }
+}

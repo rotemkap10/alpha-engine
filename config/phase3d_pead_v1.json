@@ -1,0 +1,36 @@
+{
+  "version": "phase3d.pead_matched.v1",
+  "registered_on": "2026-11-26",
+  "holdout_start": "2023-01-01",
+  "development_start": "2020-01-01",
+  "sample_per_decision_year_and_form": 30,
+  "candidate_calendar_days_before_periodic_acceptance": 24,
+  "candidate_calendar_days_after_periodic_acceptance": 1,
+  "sample_salt": "phase3d.pead_matched.v1.advance",
+  "sec_max_requests": 360,
+  "sec_max_response_bytes": 3145728,
+  "sec_max_total_download_bytes": 125829120,
+  "sec_requests_per_second": 2,
+  "target": "30-session simple raw open-to-open return minus matching IWM return",
+  "arms": {
+    "A": "Frozen periodic filing timing and legacy market eligibility",
+    "B": "Corroborated release or validated Item 2.02 SEC proxy timing and legacy market eligibility",
+    "C": "Frozen timing and screened execution eligibility",
+    "D": "Corroborated release or validated Item 2.02 SEC proxy timing and screened execution eligibility"
+  },
+  "release_rule": "Exact time requires attributable issuer or wire evidence. A confirmed date alone never advances the information clock ahead of archive acceptance. Archive evidence must confirm the release date, fiscal period, and original diluted GAAP EPS in a labeled current-quarter column. Earlier public evidence must corroborate the same release.",
+  "eligible_predictors": ["sue"],
+  "eps_policy": "Require same GAAP diluted original EPS and reporting precision in explicit current-quarter exhibit context. The exhibit copy is independent evidence for the value. Recompute SUE from earlier available EPS observations using the frozen recipe. Keep all other corrected features unavailable.",
+  "execution_rule": "Require valid positive-volume entry, exit and price path for equity and IWM, legacy identity and return-path quality, and no evidenced action or halt with unresolved economic treatment. No fill-forward, same-day rescue, inferred adjustment, zero-return substitution or delayed liquidation. Preserve all missingness and censoring.",
+  "matched_rule": "Match on original event ID with observed SUE under both clocks and all four arm paths, with both label maturities in the same original validation fold. Count broader eligibility and reason-coded attrition separately. Match both clock arms on the same economic events.",
+  "inference_gate": {
+    "minimum_matched_events": 150,
+    "minimum_rankable_dates_per_clock": 30,
+    "minimum_issuers": 30,
+    "minimum_occupied_30_session_blocks_per_clock": 6,
+    "minimum_names_per_rank_date": 5,
+    "minimum_names_per_quantile_date": 10
+  },
+  "test": "Only after the gate, compare equally weighted within-decision-session SUE rank IC and quintiles under A/B/C/D, zero benchmark-relative baseline, and paired same-event effects using date-block and issuer dependence. No Ridge refit on this validation-only pilot.",
+  "momentum": "Preserve phase3c.momentum.12_1.v1 and all prior artifacts. No momentum outcomes."
+}

@@ -1,0 +1,26 @@
+{
+  "version": "phase3c.data_quality.v1",
+  "holdout_boundary_exclusive": "2023-01-01",
+  "alpaca_max_requests": 34,
+  "sec_max_requests": 20,
+  "corporate_actions": [
+    {"name":"apple_forward_split","symbols":["AAPL"],"day":"2020-08-31","type":"forward_split","ratio":4,"reference":"https://investor.apple.com/dividend-history/"},
+    {"name":"ge_reverse_split","symbols":["GE"],"day":"2021-08-02","type":"reverse_split","ratio":0.125,"reference":"https://www.sec.gov/Archives/edgar/data/40545/000120677421001925/ge3936671-8k.htm"},
+    {"name":"apple_cash_dividend","symbols":["AAPL"],"day":"2022-05-06","type":"cash_dividend","amount":0.23,"reference":"https://investor.apple.com/dividend-history/"},
+    {"name":"facebook_ticker_change","symbols":["FB","META"],"day":"2022-06-09","type":"name_change","reference":"https://www.sec.gov/Archives/edgar/data/1326801/000132680122000070/may312022-exhibit991.htm"},
+    {"name":"twitter_cash_merger","symbols":["TWTR"],"day":"2022-10-27","type":"cash_merger","amount":54.20,"reference":"https://www.sec.gov/Archives/edgar/data/1418091/000119312522272772/d411753d8k.htm"},
+    {"name":"ibm_kyndryl_spinoff","symbols":["IBM","KD"],"day":"2021-11-04","type":"spin_off","ratio":0.2,"reference":"https://www.ibm.com/investor/services/faqs-about-the-kyndryl-holdings-inc-distribution"}
+  ],
+  "earnings": [
+    {"ticker":"AAPL","cik":320193,"period_end":"2020-06-27","release_date":"2020-07-30"},
+    {"ticker":"MSFT","cik":789019,"period_end":"2021-06-30","release_date":"2021-07-27"},
+    {"ticker":"COST","cik":909832,"period_end":"2021-11-21","release_date":"2021-12-09"},
+    {"ticker":"MATX","cik":3453,"period_end":"2021-12-31","release_date":"2022-02-17"},
+    {"ticker":"MSA","cik":66570,"period_end":"2021-09-30","release_date":"2021-10-27"},
+    {"ticker":"AMD","cik":2488,"period_end":"2022-03-26","release_date":"2022-05-03"},
+    {"ticker":"ELF","cik":1600033,"period_end":"2022-03-31","release_date":"2022-05-25"},
+    {"ticker":"KO","cik":21344,"period_end":"2022-07-01","release_date":"2022-07-26"},
+    {"ticker":"NVDA","cik":1045810,"period_end":"2022-07-31","release_date":"2022-08-24"},
+    {"ticker":"JPM","cik":19617,"period_end":"2022-09-30","release_date":"2022-10-14"}
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "version": "phase25-hierarchical-insider-date-v1",
+  "research_role": "Separate exploratory protocol. Preserve every prior gate and the generic Phase 25 audit. No historical outcome access before the new gate, no automatic new trial.",
+  "development_public_dates": ["2016-01-01", "2023-01-01"],
+  "publication": {
+    "admitted": "Accession-matched retained public dissemination or official dated public index, joined to the original ownership document. Require verified issuer, original Form 4 and concordant fields. Reject unresolved amendment, duplicate or delayed publication.",
+    "diagnostic_only": "Original complete SEC submission filed-as-of date corroborated by a separate compiled archive row. Even concordance is administrative evidence without a retained independent publication record. A compiled date or its synthetic midnight is never publication proof.",
+    "entry": "After one complete 390-minute XNYS session strictly after the public date, enter at the next XNYS regular open. Use identical clocks on filing-date-only diagnostic projections, clearly separated. Forecast cutoff 08:30 New York on entry day. Daily predictors end at the session preceding the completed waiting session.",
+    "horizon_sessions": 20,
+    "maturity": "Next exchange open after exit and before January 2023."
+  },
+  "ownership": {
+    "transaction": "Original direct common-share nonderivative P acquisition with positive price and shares, uniquely attributable owner, explicit linked open-market text, no inconsistent economic classification, swap, or affirmative plan evidence. Preserve unknown 10b5-1 status if fields and remarks do not resolve it. No inference of USD from a dollar sign or ticker.",
+    "history": "Keep the original issuer-owner routine definition across the preceding three calendar years. For strict admission use only original ownership history whose filing dates have independent public evidence before January 1. Compute separate structured-history diagnostics at the new conservative decision. Unknown or ambiguous is distinct from non-routine.",
+    "episode_sessions": 5,
+    "coincident_events": "Use the first qualifying vintage and owners known by its cutoff. Deduplicate economic lines and same-issuer episodes; keep later unrelated events separate. No future filing exclusion."
+  },
+  "controls": {
+    "minimum_prior_close": 5,
+    "minimum_trailing_dollar_volume": 1000000,
+    "trailing_sessions": 60,
+    "match": "Same-date, dated common-share identity, same contemporaneously dated two-digit SIC, last 60-session log dollar volume and 20-session trailing momentum known by cutoff. Nearest single eligible other issuer, stable FIGI tie-break, no unresolved marked path. Exclude only already observable qualifying insider events. No size imputations, later filing filters or assumed terminal proceeds.",
+    "cost_bp": [40, 75, 150]
+  },
+  "evaluation_if_admitted": {
+    "target": "Stock minus matched IWM simple raw open-to-open price return over 20 XNYS sessions. Ordinary cash ex-dates flagged, no terminal imputation. Matched-control contrast secondary.",
+    "primary": "Equal-entry-date difference in chronological predictive CRPS, pooled B minus partial-pooled C. A equal-weight reference, B common-mean Student-t, C same Student-t with partially pooled issuer and calendar intercepts. Evaluate retrospective parameters using only mature prior labels. Calendar and issuer effects for unseen groups integrate over the prior, never fit using future dates.",
+    "likelihood_df": 4,
+    "intercept_prior_bp": 50,
+    "intercept_prior_sensitivity_bp": [25, 50, 100],
+    "group_sd_half_normal_bp": 100,
+    "residual_sd_half_student_t_df": 4,
+    "residual_sd_scale_bp": 400,
+    "coefficient_prior_bp_per_standardized_unit": 25,
+    "model_D": "If at least 60 usable date-level episodes with support, add two fixed ex-ante predictors: senior executive flag and log60 trailing median vendor dollar volume. Otherwise omit D. Fixed hyperparameters.",
+    "validation": "Expanding quarterly windows, minimum two scored calendar years, strictly matured training outcomes and one whole-session embargo. Crossed issuer and 42-session calendar-block uncertainty, with 63-session sensitivity.",
+    "fit_policy": "One penalized/Laplace Student-t hierarchy with fixed priors, pooled comparison and no optimization of priors or model selection from evaluation outcomes; stop if the approximation is unsupported."
+  },
+  "design_resolution": {
+    "working_block_sd_bp": [200, 400, 600],
+    "practical_gross_effect_bp": [0, 75, 150],
+    "prior_true_effect_sd_bp": [25, 50, 100],
+    "maximum_working_likelihood_half_width_bp": 75,
+    "effective_information": "Minimum of disjoint holdings, issuer and 21-session Kish counts. Report additional 42-session Kish. Evaluate outcome-blind normal-likelihood resolution and skeptical-prior conditional and prior-predictive assurance. Assurance is a sensitivity diagnostic, not an outcome-access or promotion substitute."
+  },
+  "financial_audit": {
+    "max_original_line_checks": 72,
+    "near_denominator_usd_thresholds": [10000000, 20000000, 50000000],
+    "same_spec_only": true
+  },
+  "resource_budget": {"min_free_gib": 20, "threads": 1, "duckdb_memory_mib": 512, "scratch_limit_mib": 768}
+}

@@ -1,0 +1,165 @@
+{
+  "version": "phase4e.text-pilot.v1",
+  "pairs": [
+    {
+      "name": "apple_annual",
+      "fiscal_slot": "FY",
+      "accessions": [
+        "0000320193-21-000105",
+        "0000320193-22-000108"
+      ]
+    },
+    {
+      "name": "apple_second_quarter",
+      "fiscal_slot": "Q2",
+      "accessions": [
+        "0000320193-21-000056",
+        "0000320193-22-000059"
+      ]
+    },
+    {
+      "name": "ibm_first_quarter",
+      "fiscal_slot": "Q1",
+      "accessions": [
+        "0001558370-21-004922",
+        "0001558370-22-005983"
+      ]
+    },
+    {
+      "name": "adp_annual",
+      "fiscal_slot": "FY",
+      "accessions": [
+        "0000008670-21-000027",
+        "0000008670-22-000038"
+      ]
+    },
+    {
+      "name": "amzn_annual",
+      "fiscal_slot": "FY",
+      "accessions": [
+        "0001018724-21-000004",
+        "0001018724-22-000005"
+      ]
+    },
+    {
+      "name": "cat_annual",
+      "fiscal_slot": "FY",
+      "accessions": [
+        "0000018230-21-000063",
+        "0000018230-22-000050"
+      ]
+    },
+    {
+      "name": "crox_annual",
+      "fiscal_slot": "FY",
+      "accessions": [
+        "0001334036-21-000035",
+        "0001334036-22-000011"
+      ]
+    },
+    {
+      "name": "cvs_annual",
+      "fiscal_slot": "FY",
+      "accessions": [
+        "0000064803-21-000011",
+        "0000064803-22-000008"
+      ]
+    },
+    {
+      "name": "de_annual",
+      "fiscal_slot": "FY",
+      "accessions": [
+        "0001558370-21-016864",
+        "0001558370-22-018703"
+      ]
+    },
+    {
+      "name": "hd_annual",
+      "fiscal_slot": "FY",
+      "accessions": [
+        "0000354950-21-000089",
+        "0000354950-22-000070"
+      ]
+    },
+    {
+      "name": "kai_annual",
+      "fiscal_slot": "FY",
+      "accessions": [
+        "0000886346-21-000021",
+        "0000886346-22-000018"
+      ]
+    },
+    {
+      "name": "ko_annual",
+      "fiscal_slot": "FY",
+      "accessions": [
+        "0000021344-21-000008",
+        "0000021344-22-000009"
+      ]
+    },
+    {
+      "name": "low_annual",
+      "fiscal_slot": "FY",
+      "accessions": [
+        "0000060667-21-000026",
+        "0000060667-22-000038"
+      ]
+    },
+    {
+      "name": "matx_annual",
+      "fiscal_slot": "FY",
+      "accessions": [
+        "0001558370-21-001909",
+        "0001558370-22-002040"
+      ]
+    },
+    {
+      "name": "msft_annual",
+      "fiscal_slot": "FY",
+      "accessions": [
+        "0001564590-21-039151",
+        "0001564590-22-026876"
+      ]
+    },
+    {
+      "name": "nke_annual",
+      "fiscal_slot": "FY",
+      "accessions": [
+        "0000320187-21-000028",
+        "0000320187-22-000038"
+      ]
+    },
+    {
+      "name": "orcl_annual",
+      "fiscal_slot": "FY",
+      "accessions": [
+        "0001564590-21-033616",
+        "0001564590-22-023675"
+      ]
+    },
+    {
+      "name": "pg_annual",
+      "fiscal_slot": "FY",
+      "accessions": [
+        "0000080424-21-000100",
+        "0000080424-22-000064"
+      ]
+    },
+    {
+      "name": "syy_annual",
+      "fiscal_slot": "FY",
+      "accessions": [
+        "0000096021-21-000093",
+        "0000096021-22-000151"
+      ]
+    },
+    {
+      "name": "tgt_annual",
+      "fiscal_slot": "FY",
+      "accessions": [
+        "0000027419-21-000010",
+        "0000027419-22-000007"
+      ]
+    }
+  ]
+}

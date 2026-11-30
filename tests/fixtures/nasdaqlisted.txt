@@ -1,0 +1,6 @@
+Symbol|Security Name|Market Category|Test Issue|Financial Status|Round Lot Size|ETF|NextShares
+DEMO|Demo Analytics Inc. - Common Stock|S|N|N|100|N|N
+DEMOW|Demo Analytics Inc. - Warrants|S|N|N|100|N|N
+GIVEN|Given Capital|S|N|N|100|N|N
+ZTEST|Test Inc. - Common Stock|S|Y|N|100|N|N
+File Creation Time: 0410202416:15|||||||

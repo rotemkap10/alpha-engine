@@ -1,0 +1,9 @@
+data_dir: operational
+universe_csv: code/config/universe.csv
+storage:
+  memory_mib: 768
+  threads: 1
+  temp_limit_mib: 1536
+  checkpoint_mib: 16
+batch_size: 5000
+sec_requests_per_second: 2

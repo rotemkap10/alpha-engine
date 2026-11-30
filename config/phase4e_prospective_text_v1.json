@@ -1,0 +1,7 @@
+{
+  "version": "phase4e.prospective-text.v1",
+  "scope": "prospective_text_research",
+  "pairs": [
+    {"name": "apple_recent_annual", "fiscal_slot": "FY", "accessions": ["0000320193-25-000079", "0000320193-26-000026"]}
+  ]
+}

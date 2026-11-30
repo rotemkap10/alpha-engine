@@ -1,0 +1,8 @@
+{
+  "version": "phase4d.text-pilot.v1",
+  "pairs": [
+    {"name": "apple_annual", "fiscal_slot": "FY", "accessions": ["0000320193-21-000105", "0000320193-22-000108"]},
+    {"name": "apple_second_quarter", "fiscal_slot": "Q2", "accessions": ["0000320193-21-000056", "0000320193-22-000059"]},
+    {"name": "ibm_first_quarter", "fiscal_slot": "Q1", "accessions": ["0001558370-21-004922", "0001558370-22-005983"]}
+  ]
+}

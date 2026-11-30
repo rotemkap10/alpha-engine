@@ -1,0 +1,19 @@
+{
+  "version": "phase6b.prospective-momentum.v1",
+  "activation_date": "2026-11-27",
+  "cohort_source": "phase1d_alpaca_cohort.json",
+  "benchmark": "IWM",
+  "price_basis": "split_adjusted_vendor_open_price",
+  "ranking_lookback": 252,
+  "ranking_skip": 21,
+  "holding_sessions": 60,
+  "entry_delay_sessions": 1,
+  "decision_frequency": "first_XNYS_session_of_month",
+  "top_fraction": 0.2,
+  "minimum_names": 20,
+  "round_trip_bps_per_basket": 75,
+  "confirmatory_disjoint_holds": 12,
+  "noncash_action_policy": "censor unless historical return-label same-basis evidence independently resolves the action",
+  "unknown_disclosure_policy": "missing",
+  "historical_holdout_lock": "2023-01-01"
+}

@@ -1,0 +1,29 @@
+{
+  "version": "phase24-filing-reaction-v1",
+  "development_start": "2020-01-01",
+  "validation_start": "2021-01-01",
+  "exclusive_outcome_boundary": "2023-01-01",
+  "maximum_filing_metadata": 160000,
+  "event_universe": "Local original SEC Form 8-K Item 2.02 and original 10-Q and 10-K with exact SHA-linked acceptance timestamps. Audit all six original/amended filing forms separately. Earliest qualifying form per five XNYS session issuer episode, grouped before off-hours filtering. No earlier public clock is inferred.",
+  "episode_sessions": 5,
+  "clock": "Off-hours acceptances at or after the preceding regular close and strictly before the next regular open. Both bordering sessions must be full 390-minute sessions. Prediction cutoff is exact SEC acceptance. The label is observed only by the open of the following session.",
+  "target": "Absolute difference of two natural-log close-to-close changes, issuer minus IWM, from the last close available at acceptance through the next session's regular close. Use Massive raw development marks. SPY coverage is audited without an alternative target.",
+  "lookback": 20,
+  "core_inputs": "Twenty contiguous prior completed regular-close returns ending at the last full close, both assets on unique valid source marks. Size and VWAP have coverage diagnostics and are outside the fixed candidate.",
+  "quality": "Use a unique dated CIK/share-class/symbol segment through all required marks, exclude known actions, known halts, unresolved source conflicts and duplicate keys. Recurring cash ex-date can remain in trailing features and is excluded at the target. Future action evidence is used only to censor the observed path, never as a predictor. Daily original publication vintages are unknown and completed-session availability is proxied.",
+  "source_audit_per_year_form": 8,
+  "gate": {
+    "minimum_initial_train": 1000, "minimum_initial_train_issuers": 150, "minimum_validation_events": 2000,
+    "minimum_validation_issuers": 400, "minimum_validation_quarters": 8, "maximum_validation_quarter_fraction": 0.30,
+    "minimum_eligible_share_of_linked": 0.75, "minimum_effective_clusters": 18,
+    "alpha": 0.05, "power": 0.80, "cluster_sd": 0.0015, "stress_cluster_sd": 0.003, "maximum_mde": 0.001
+  },
+  "baseline_a": "Trailing 20-session stock-minus-IWM log-return sample SD times 0.6744897501960817 (normal absolute-return median).",
+  "baseline_b": "Expanding training medians conditioned on trailing volatility tercile and categorical filing form; fallback to same volatility tercile then pooled median for fewer than 50 observations.",
+  "candidate": "One fixed Ridge with 0.05 per-observation penalty, targeting log(magnitude + 0.0005). Fold-only imputation, winsorization of numeric inputs at training 1st and 99th percentiles, scaling and target transform. No nonlinear model.",
+  "fit": {"ridge_per_observation":0.05,"floor":0.0005,"minimum_cell":50,"interval_quantiles":[0.10,0.90],"bootstrap_draws":1500,"seed":241107,"minimum_prior_issuer_cases":2,"max_prior_issuer_events":8},
+  "validation": "Fit at the start of each 2021-2022 target-session calendar quarter. Include strictly earlier forecasts with targets mature before the first validation cutoff and a one-XNYS-session embargo. Shared test cases. Only older matured primary reactions can update issuer summaries at each event's actual cutoff. No tuning.",
+  "metric": "Paired MAE on absolute return magnitude. Report 10% and 90% pinball, nominal 80% interval calibration and a per-decision-date MAE sensitivity. Bootstrap paired errors with crossed issuer and 21-session calendar block weights.",
+  "promotion": {"minimum_absolute_mae_improvement":0.001,"minimum_relative_mae_improvement":0.05,"candidate_interval_coverage_range":[0.75,0.85],"min_positive_test_quarters":6},
+  "stop": "Stop before numerical label access upon any failed structural, source or power check. If evaluated, claim incremental analytical value only if the fixed candidate beats both baselines by both practical MAE hurdles with positive paired 95% lower bounds, acceptable interval coverage and stable quarter direction. Otherwise stop without shadow integration."
+}

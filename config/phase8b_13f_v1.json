@@ -1,0 +1,15 @@
+{
+  "version": "phase8b.13f.recovery.v1",
+  "phase8a_policy": "config/phase8a_13f_v1.json",
+  "market_matrix_sha256": "f2ec618c2da39d6f078e326d5b38fe981b41a96cdfa2ca19a394ff9409d0d88f",
+  "reporting_quarters": ["2020-03-31","2020-06-30","2020-09-30"],
+  "pilot_decisions": ["2020-09-01","2020-12-01"],
+  "filing_archives": ["2020q1","2020q2","2020q3","2020q4"],
+  "sample_size": 100,
+  "ordinary_probability_sample": 65,
+  "maximum_source_documents_per_issue": 2,
+  "phase_persistent_max_bytes": 1000000000,
+  "explicit_continuity_lookback_days": 450,
+  "sec_requests_per_second": 1,
+  "allowlisted_issuer_control_ciks": [1652044,1067983,1384101,1396009,1045810,1018724,320193,19617,732712,51143,789019,896159]
+}

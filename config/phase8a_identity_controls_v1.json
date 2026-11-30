@@ -1,0 +1,22 @@
+[
+  {
+    "manager_filing_type": "SC 13G/A",
+    "issuer_cik": 320193,
+    "ticker": "AAPL",
+    "cusip": "037833100",
+    "issuer": "APPLE INC",
+    "class": "unqualified_common",
+    "observations": [
+      {
+        "period_end": "2017-12-31",
+        "event_token": "December 31, 2017",
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/0000215457-18-003762.txt"
+      },
+      {
+        "period_end": "2018-12-31",
+        "event_token": "December 31, 2018",
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/0000932471-19-004418.txt"
+      }
+    ]
+  }
+]

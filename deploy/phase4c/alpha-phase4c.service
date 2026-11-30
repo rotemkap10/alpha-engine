@@ -1,0 +1,21 @@
+[Unit]
+Description=Alpha Engine observational Form 4 collection
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=alpha-phase4c
+Group=alpha-phase4c
+WorkingDirectory=/srv/alpha-engine-phase4c/code
+EnvironmentFile=/etc/alpha-engine-phase4c/credentials
+ExecStart=/srv/alpha-engine-phase4c/code/.venv/bin/python scripts/run_phase4c.py daily --settings /srv/alpha-engine-phase4c/settings.yaml --sessions-only --limit 40
+TimeoutStartSec=16min
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/alpha-engine-phase4c/operational
+MemoryMax=2G
+CPUQuota=100%

@@ -1,0 +1,74 @@
+{
+  "version": "phase24d-exploratory-directional-v1",
+  "role": "One exploratory numerical evaluation of the exact frozen Phase 24C roster. Phase 24C failed its preregistered coverage gate. That decision remains final. This trial cannot certify alpha, authorize deployment or promote a model.",
+  "exclusive_outcome_boundary": "2023-01-01",
+  "inherited_contract": {
+    "horizon_sessions": 20,
+    "entry_offset_sessions": 2,
+    "reaction_available_sessions": 1,
+    "maturity_sessions_after_exit": 1,
+    "denominator_floor_log": 0.005,
+    "ratio_absolute_cap": 6.0,
+    "prediction_magnitude": "Frozen Phase 24B out-of-fold B empirical form-by-volatility q50 per event. Verify all relevant fitting labels matured before event acceptance.",
+    "outcome": "Raw stock open-to-open simple price return minus matched IWM simple price return. Stage C entry at reaction session t+2, exit at t+22, maturity t+23, all before 2023. Vendor opens are pricing proxies. Ordinary dividends are omitted and flagged.",
+    "roster": "Use the original Phase 24C formation rows and window censors, verified byte-equivalent. Form all validation scores before using pricing censors for evaluation. No imputation of missing or terminal results."
+  },
+  "models": {
+    "A": "Unselected equal-weight reference, with training-only majority class for direction accuracy. No rank or event-specific forecast.",
+    "B": ["signed_reaction", "momentum"],
+    "C": ["signed_reaction", "momentum", "log_expected_magnitude", "normalized_reaction", "log_excess_volatility", "additional_reg_fd", "additional_substantive_item", "after_close", "non_session"],
+    "D": "Single CPU boosted fit on C inputs.",
+    "source_features": "Momentum is signed stock log return over 20 completed trailing sessions. Excess volatility is the matching 20-session IWM-relative daily log-return sample SD. All 8-Ks contain Item 2.02; category covariates are additional Item 7.01 and additional SEC items excluding 2.02, 7.01 and 9.01. Time covariates reference the before-open category.",
+    "transform": "Training-only 1st/99th percentile clipping for signed reaction, prior momentum, log-magnitude and log-volatility. Preserve the fixed normalized-reaction cap and binary flags. Standardize all inputs from the training subset. No missing core input is imputed.",
+    "target_fit_quantiles": [0.01, 0.99],
+    "ridge_l2_per_observation": 0.05,
+    "xgboost_version": "3.4.1",
+    "xgboost_rounds": 96,
+    "xgboost_parameters": {
+      "objective": "reg:squarederror", "tree_method": "hist", "max_depth": 2,
+      "eta": 0.035, "min_child_weight": 40, "lambda": 6, "subsample": 0.85,
+      "colsample_bytree": 0.90, "max_bin": 64, "seed": 241129, "nthread": 1, "verbosity": 0
+    }
+  },
+  "ablations": {
+    "without_ratio": ["normalized_reaction"],
+    "without_expected": ["log_expected_magnitude"],
+    "without_signed": ["signed_reaction"],
+    "without_momentum": ["momentum"],
+    "without_volatility": ["log_excess_volatility"],
+    "without_filing_items": ["additional_reg_fd", "additional_substantive_item"],
+    "without_timing": ["after_close", "non_session"]
+  },
+  "primary_metric": "Equal-entry-date average paired Spearman rank IC improvement, C minus B, on common compatible validation observations with at least eight cases per date. Correlate average ranks. Zero dispersion contributes zero correlation. Higher indicates better ranking.",
+  "validation": "Seven original Phase 24C expanding entry quarters, strictly mature training and original one-session embargo before every fold. Include all preformed validation scores in allocation before knowing later priceability.",
+  "direction": "Compare realized y>0 against predicted scores >0. Report accuracy, positive prevalence and balanced accuracy on the common primary rank-date panel.",
+  "economic": {
+    "fraction": 0.20,
+    "cost_bp": [40, 75, 150],
+    "arms": "Every planned case receives equal weight in A. B/C/D each precommit the top floor(0.20*n) cases, with at least one slot and event ID resolving ties. This is fixed gross deployment and identical B/C/D coverage. A also equals the expected payout of a uniform same-size draw at linear costs.",
+    "comparability": "Compare only dates with at least eight planned cases and every scheduled stock and IWM outcome compatible, so all arms have the same returned dates and committed gross notional. Retain all dates and intended memberships in the output, without replacing any missing slots. Each arm commits at most one twentieth of fixed initial notional per entry date and never compounds. Report sleeve-level mean gross and net simple price spreads and net absolute stock returns. Shared flat cost cancels in incremental paired comparisons. No portfolio equity curve or trade authorization."
+  },
+  "sensitivity": "Quarterly comparisons, all known versus uncapped ratios, no ordinary ex-date, and 63-session calendar blocks. Keep all primary labels and realized extremes. No subgroup, threshold or model search.",
+  "uncertainty": {
+    "bootstrap_draws": 1500,
+    "bootstrap_seed": 241129,
+    "calendar_block_sessions": 42,
+    "sensitivity_block_sessions": 63,
+    "description": "Crossed exponential multipliers by issuer and calendar block anchored to XNYS session indices. Recompute within-date weighted correlations of fixed average ranks for the primary IC, then equal-date aggregations via shared time weights. Paired intervals are exploratory."
+  },
+  "importance": {
+    "permutation_draws": 3,
+    "groups": {
+      "raw_reaction": ["signed_reaction"], "momentum": ["momentum"], "expected_magnitude": ["log_expected_magnitude"],
+      "normalized_reaction": ["normalized_reaction"], "volatility": ["log_excess_volatility"],
+      "filing_items": ["additional_reg_fd", "additional_substantive_item"], "timing": ["after_close", "non_session"]
+    },
+    "description": "Shuffle grouped features within each validation entry date, keep models fixed, and report deterioration in OOS rank IC. Treat jointly derived features as dependent and use refit ablations for incremental evidence."
+  },
+  "relationship": {
+    "normalized_boundaries": [-3.0, -1.0, -0.25, 0.25, 1.0, 3.0],
+    "description": "Fixed signed ratio bins. Plot date-balanced raw subsequent spread and residual versus the no-ratio Ridge ablation on the same primary support, with crossed uncertainty. This describes association."
+  },
+  "practical_context": {"rank_ic_gain": 0.02, "incremental_return_bp": 50},
+  "bounded_computation": {"min_free_gib": 20, "maximum_formation_rows": 16000, "threads": 1, "memory_mib": 512, "scratch_mib": 768}
+}

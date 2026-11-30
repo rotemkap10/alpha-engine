@@ -1,0 +1,38 @@
+{
+  "version": "phase25-fundamental-surprise-v1",
+  "historical_start": "2020-01-01",
+  "historical_outcome_boundary_exclusive": "2023-01-01",
+  "question": "Can independently evidenced newly published multi-statement GAAP results be compared with earlier model-implied expectations, and do they add to pre-event momentum? No analyst consensus, organic scope inference or automated detector.",
+  "research_contract": {
+    "primary_event": "Earliest locally substantiated original Item 2.02 release for a unique issuer and fiscal quarter. Exact filing acceptance, same-quarter GAAP Exhibit 99 with explicit current column and USD scale, same-accession periodic raw reconciliation as a later source-quality check only. Earlier plausible recorded earnings release or periodic disclosure makes novelty unresolved. Retain later periodic, amendments, repeats and metadata-only candidates separately.",
+    "scope": "Standalone 69–109-day USD original consolidated quarter, compatible fiscal dates, concept continuity and no as-of resubstitution. Preserve signs. Treat material acquisition or discontinued-operations evidence as a scope warning and exclude it from a common directional cohort. Annual and noncomparable YTD flows stay unscored.",
+    "cutoff": "Forecast as of 00:00 UTC on the target fiscal period end, before completion and disclosure of the full-quarter result. Prior facts and calendar dependencies must be strictly available before this cutoff; preserve dated SEC acceptance as a proxy for known older facts. Earlier company/public/wire clocks cannot be inferred.",
+    "release_availability": "Use a documented same-release public minute with minute-end buffer where supported. Otherwise label conservative SEC clock, later of SEC acceptance and New York midnight after indexed filing/release date. Entry is the first full XNYS open strictly after conservative availability plus 30 minutes; no contemporaneous opening on a clock tie."
+  },
+  "models_of_expectation": {
+    "revenue_floor_usd": 10000000,
+    "history_slots": 8,
+    "minimum_issuer_growth_pairs": 4,
+    "minimum_margin_history": 3,
+    "seasonal": "Revenue equals the previous same fiscal quarter. Margins carry forward comparable prior-year same-quarter margins.",
+    "persistence": "Previous same fiscal-quarter revenue times exp(latest visible comparable YoY log growth). Margins carry forward the most recent visible matching margin.",
+    "robust_primary": "Previous same fiscal-quarter revenue times exp(median of up to eight prior comparable available YoY log growth values). Forecast gross, operating and cash ratios via prior same-quarter ratio plus the median of paired prior year-over-year ratio changes. Dollar expectation equals expected revenue times expected ratio.",
+    "peer": "Latest matured YoY revenue growth per other issuer with the same dated SEC two-digit SIC as of cutoff. Require 15 distinct peers, past 120 days, with the same denominator and fiscal-duration rules. Evaluate as a diagnostic only.",
+    "minimum_sector_peers": 15,
+    "maximum_peer_age_days": 120,
+    "robust_errors": {"minimum_history": 4, "maximum_history": 12, "growth_floor": 0.02, "margin_floor": 0.01, "absolute_cap": 5.0},
+    "acceleration": "Latest realized YoY log growth minus the nearest visible prior YoY log growth; expected acceleration uses model-implied YoY.",
+    "operating_leverage": "Operating income minus prior-year operating margin times realized revenue, all divided by expected revenue; signed volume-adjusted profitability residual, without division by revenue change."
+  },
+  "evaluation_if_identifiable": {
+    "primary_metric": "Equal-entry-date paired improvement in Spearman rank IC of D versus momentum B, on exact common observations. A is equal weight, C is the equal mean of predeclared within-entry-date ranks for robust revenue-log and operating-margin surprises, D is fixed Ridge on C's components and 20-session prior stock momentum, with B isolated as comparator. No other fitted models or threshold search.",
+    "ridge_l2_per_observation": 0.05,
+    "window_sessions": 20,
+    "minimum_common_names_per_entry_date": 5,
+    "split": "Seven expanding entry quarters from 2021Q2 through 2022Q4 with a one-session embargo, requiring matured earlier labels and observable variation. If rank/fit support is absent, leave the planned compare unscored rather than substitute a metric or cohort. This is an estimand-availability screen, with no power or advancement claim.",
+    "marks": "Dated CIK/share-class continuity, validated daily OHLCV/activity, compatible opening mark for both stock and IWM, known split, exceptional action, terminal and halt censors, ordinary ex-date tags. Maturity at next open after exit strictly before 2023. Preserve unpriced slots without imputed returns.",
+    "economics": "Same fixed top-fifth count in ranked arms, A all eligible equal weights with equal notional across arms. Evaluate priced common entry dates on fixed sleeves capped at 1/20 initial notional per date and display 40/75/150 bp costs. Record gross price spread against same-date IWM and no-dividend sensitivity.",
+    "uncertainty": "Paired issuer and 42-session multipliers with 63-session sensitivity, 1500 draws, seed 251129. Show chronology and no-accelerator or no-operating-margin ablation only where support exists."
+  },
+  "resources": {"minimum_free_gib": 20, "max_original_release_accessions": 225, "max_periodic_facts": 140000, "threads": 1}
+}

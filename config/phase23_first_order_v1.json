@@ -1,0 +1,50 @@
+{
+  "version": "phase23-first-order-v1",
+  "development_start": "2020-01-01",
+  "exclusive_outcome_boundary": "2023-01-01",
+  "independent_audit": {
+    "original_review_cases": 24,
+    "supplemental_rpo_review_cases": 12,
+    "minimum_agreement_each_packet": 0.90,
+    "maximum_critical_errors": 0
+  },
+  "business": {
+    "target": "Next fiscal quarter original comparable revenue growth versus the same quarter one year earlier, using log((current revenue + 10M USD)/(prior year revenue + 10M USD))",
+    "baselines": ["repeat the preceding comparable quarter's floored year-over-year log growth", "repeat the last observable year-over-year floored growth for the target fiscal quarter"],
+    "candidate": "One nonnegative coefficient on log(1 + verified RPO growth) centered in the training fold, fitting residuals from persistence by least absolute deviation; no tuning or other predictors",
+    "validation": "Expanding chronological quarterly folds, original targets available before the next decision only, purge overlapping fiscal target intervals across folds, common sample and paired absolute error, paired issuer and calendar block sensitivity",
+    "paired_cases": 160,
+    "issuers": 85,
+    "quarters": 10,
+    "years": 3,
+    "coverage": 0.75,
+    "maximum_quarter_share": 0.25,
+    "assumed_cluster_sd": 0.03,
+    "stress_cluster_sd": 0.05,
+    "maximum_mde": 0.02
+  },
+  "price": {
+    "target": "20 sessions, first full regular session after verified SEC acceptance then its close + 15 minutes, next regular opening to 20th subsequent opening, maturity one session later; asset minus IWM arithmetic price return net of 75 bp",
+    "secondary": "Same windows and equal episode-date weights for SPY, 40/150 bp and independently compatible same-date non-event controls, no alternative horizons",
+    "actions": "Control for same-class identity and official dated actions; recurring dividend cash reported separately as a price-only limitation; documented splits, extraordinary distributions, merger/transition/halts or unsupported terminal economics stay unresolved until independently reconciled",
+    "matching": "Prospective-style same-sector or historical SIC major group, size and median dollar liquidity within a factor of 2, realized volatility within a factor of 1.5; match before returns; retention gaps do not imply no event",
+    "paired_cases": 200,
+    "issuers": 85,
+    "quarters": 12,
+    "years": 3,
+    "coverage": 0.75,
+    "maximum_quarter_share": 0.25,
+    "minimum_disjoint_windows": 18,
+    "assumed_cluster_sd": 0.04,
+    "stress_cluster_sd": 0.06,
+    "maximum_mde": 0.025
+  },
+  "power": {"two_sided_alpha": 0.05, "target_power": 0.8},
+  "insider_inventory": {
+    "development_start": "2016-01-01",
+    "behavior_warmup": "2013-01-01",
+    "episode_sessions": 5,
+    "minimum_operational_liquidity": 1000000,
+    "minimum_prior_close": 5
+  }
+}

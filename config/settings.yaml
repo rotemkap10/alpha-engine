@@ -1,0 +1,31 @@
+data_dir: ../data
+universe_csv: universe.csv
+start: 2016-01-01
+# Exclusive. When omitted, use today's date in America/New_York.
+end: null
+max_securities: 10
+batch_size: 5000
+storage:
+  memory_mib: 768
+  threads: 1
+  temp_limit_mib: 4096
+  checkpoint_mib: 16
+overlap_days: 14
+cache_days: 1
+http:
+  timeout: 20
+  attempts: 3
+  backoff_seconds: 1
+sec_requests_per_second: 2
+yahoo_requests_per_second: 0.5
+request_limit: 80
+bulk_max_bytes: 4294967296
+bulk_member_max_bytes: 67108864
+filters:
+  exchanges: []
+  sectors: []
+  security_types: [common_stock]
+  min_market_cap: null
+  max_market_cap: null
+  min_share_price: null
+  min_dollar_volume: null

@@ -1,0 +1,20 @@
+{
+  "version": "phase4a.insider.preaudit.v1",
+  "historical_holdout_start": "2023-01-01",
+  "development_start": "2016-01-01",
+  "warmup_start": "2013-01-01",
+  "historical_cutoff_et": "08:30",
+  "shadow_collect_start_et": "08:30",
+  "shadow_decision_cutoff_et": "09:00",
+  "senior_window_sessions": 5,
+  "senior_min_value_usd": 50000,
+  "cluster_window_sessions": 10,
+  "cluster_distinct_owners": 2,
+  "cluster_min_value_usd": 100000,
+  "prior_close_floor_usd": 5,
+  "trailing_dollar_volume_sessions": 60,
+  "median_daily_dollar_volume_floor_usd": 1000000,
+  "holding_sessions": 60,
+  "cost_bps": [40,75,150],
+  "outcomes_enabled": false
+}

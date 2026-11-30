@@ -1,0 +1,6 @@
+ACT Symbol|Security Name|Exchange|CQS Symbol|ETF|Round Lot Size|Test Issue|NASDAQ Symbol
+HYP|Hypothetical Incorporated Common Stock|N|HYP|N|100|N|HYP
+IWM|iShares Russell 2000 ETF|P|IWM|Y|100|N|IWM
+SPY|SPDR S&P 500 ETF Trust|P|SPY|Y|100|N|SPY
+UNEX|Example Company Preferred Shares|N|UNEX|N|100|N|UNEX
+File Creation Time: 0410202416:15|||||||

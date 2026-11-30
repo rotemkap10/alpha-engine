@@ -1,0 +1,16 @@
+{
+  "version": "phase7c.cross_section.v1",
+  "lock": "2023-01-01",
+  "horizon": 60,
+  "rank_fraction": 0.20,
+  "primary_cost_bps": 75,
+  "audit_seed": 703,
+  "audit_core_per_date": 3,
+  "audit_broad_per_date": 2,
+  "audit_minimum": 50,
+  "composite": {"raw_252_21_price_momentum": 0.5, "operating_margin_yoy_change": 0.5},
+  "economic_increment": 0.0075,
+  "rank_ic_increment": 0.02,
+  "minimum_directional_folds": 3,
+  "minimum_independent_holds": 12
+}

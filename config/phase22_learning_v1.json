@@ -1,0 +1,30 @@
+{
+  "version": "phase22-learning-v1",
+  "feature_schema": "phase22-event-features-v1",
+  "historical_boundary_exclusive": "2023-01-01",
+  "prospective_cohort": "phase20-prospective-hybrid-v1",
+  "primary_horizon": 20,
+  "descriptive_horizons": [5, 10, 40],
+  "cost_bps": [40, 75, 150],
+  "primary_cost_bps": 75,
+  "primary_benchmark": "IWM",
+  "downside_tail_return": -0.05,
+  "business_predictors": ["family_guidance_revision", "family_business_acceleration", "family_commercial_agreement", "family_insider_buying", "prior_disclosure_supported", "guidance_revision_fraction", "reported_operating_growth", "contract_guaranteed_usd", "insider_purchase_usd"],
+  "quantitative_predictors": ["return_20", "relative_momentum_60_skip5", "residual_shock_5", "volatility_20", "log_dollar_volume_20", "revenue_growth_persistence", "gaap_margin_persistence"],
+  "required_quantitative": ["return_20", "relative_momentum_60_skip5", "residual_shock_5", "volatility_20", "log_dollar_volume_20", "revenue_growth_persistence", "gaap_margin_persistence"],
+  "readiness": {
+    "usable_events": 300, "issuers": 85, "quarters": 12, "years": 3, "nonoverlapping_windows": 18,
+    "maximum_quarter_share": 0.25, "feature_coverage": 0.80, "outcome_coverage": 0.80,
+    "minimum_class_count": 30, "minimum_class_fraction": 0.10,
+    "maximum_mde": 0.025, "cluster_sd": 0.04, "stress_cluster_sd": 0.06, "two_sided_alpha": 0.05, "target_power": 0.8
+  },
+  "training_protocol": {
+    "id": "phase22-shadow-ridge-v1", "ridge_l2_per_observation": 0.05,
+    "minimum_train": 150, "minimum_train_issuers": 50, "minimum_validation": 60, "minimum_validation_quarters": 3,
+    "maximum_rows": 10000, "selection_fraction": 0.20, "bootstrap_replicates": 1000, "seed": 22117,
+    "minimum_independent_source_agreement": 0.90, "maximum_critical_source_errors": 0,
+    "minimum_independent_source_cases": 24,
+    "target": "20-session raw open-to-open IWM-relative return net of 75 bps",
+    "approval": "Separate explicit human authorization bound to the frozen policy and exact mature dataset, including independent source audit. Candidate shadow artifacts only."
+  }
+}

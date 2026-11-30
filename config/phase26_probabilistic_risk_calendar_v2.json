@@ -1,0 +1,7 @@
+{
+  "original_registration_sha256": "d22e7ec0d2be445313c9011d799173868c1aaba440735db06cef8de81f109018",
+  "original_feasibility_sha256": "3e8042a59260fe1f84445800f48f3b27daa71c081293195c77b201d62501b3bc",
+  "rationale": "The first 2020 semester has seven compatible decision weeks after existing halt and trailing-data screens. Pool the two adjacent 2020 validation semesters with training frozen at the original January cutoff. Keep all sample, purge, class, and progression floors, plus the same eligible dates, estimators and label. This is the sole permitted calendar amendment before any outcomes are read.",
+  "version": "phase26-risk-calendar-v2",
+  "fold_starts": ["2020-01-02", "2021-01-04", "2021-07-01", "2022-01-03", "2022-07-01"]
+}

@@ -1,0 +1,18 @@
+{
+  "version": "phase4f.inflection.conditional-price.v1",
+  "original_phase4e_policy_sha256": "16ec301e65218b4cf5db5a6ca066263f525ea83a1c8081cfbcfe36b8469c7c37",
+  "development_start": "2020-01-01",
+  "holdout_exclusive": "2023-01-01",
+  "sample_issuers": 60,
+  "outcome_measure": "raw SIP daily close-to-close price change, minus IWM on the same sessions, with zero reinvestment",
+  "identity_rule": "matched original SEC cover points before the predictor window and on or after exit, exact issuer, ticker, common class and venue, plus an independent check of dated action notices and compatible raw sessions",
+  "calendar": "same monthly decisions, next-session entry, 60 sessions to exit and one session to mature",
+  "median_ties": "exclude before outcome access",
+  "minimum_names_each_corner_descriptive": 1,
+  "inference_required": "use unchanged Phase 4E 30 months, 30 issuers, 8 blocks and 5 observations per corner floors",
+  "bootstrap_replicates": 1599,
+  "diagnostic_interval_minimum_blocks": 6,
+  "cost_bps": [40,75,150],
+  "minimum_economic_effect_bps": 100,
+  "cohort": "sampled surviving research cohort from the 1965 Phase 4E prior-proxy issuer-months; no historical market inference"
+}

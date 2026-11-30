@@ -1,0 +1,43 @@
+{
+  "version": "phase20-prospective-hybrid-v1",
+  "activated_at": "2026-11-28T16:22:38.034278+00:00",
+  "arms": {
+    "business": "Original catalyst evidence, comparables, issuer guidance, materiality, thesis and counter-thesis.",
+    "quantitative": "Sourced market and numerical fiscal context, persistence, valuation and archived descriptive analogue distributions.",
+    "hybrid": "Both frozen evidence views, agreement or conflict, counter-thesis and invalidation."
+  },
+  "prompt_version": "phase20-isolated-research-v1",
+  "triage_version": "phase20-evidence-triage-v1",
+  "decisions": [
+    "advance_diligence",
+    "abstain",
+    "reject"
+  ],
+  "primary_sessions": 20,
+  "secondary_sessions": 40,
+  "primary_benchmark": "IWM",
+  "benchmarks": {
+    "IWM": "seed-iwm",
+    "SPY": "seed-spy"
+  },
+  "primary_round_trip_bps": 75,
+  "round_trip_costs_bps": [
+    40,
+    75,
+    150
+  ],
+  "holdout_exclusive": "2023-01-01",
+  "intake": "First live discovery of a post-activation original with admissible clocks and dated common-share identity. Preserve all detector dispositions. Deadline is the first scheduled XNYS regular open after the first discovery cutoff. Freeze all arm evidence together and issue before that open.",
+  "settlement": "Scheduled regular open to open. First open of the session following exit is the earliest maturity. Retain censors, descriptive price returns and transaction-cost sensitivities.",
+  "manual_comparison": "One isolated, timestamped decision per arm before entry. Compare only paired, pre-entry-complete events with observed marks. Track quality and reasons separately. No model scores or positions.",
+  "prior_pins": {
+    "phase16a/verified/results.json": "d8ecedea16ac1fff1109844ca9bbace50426edf02e4048a9c17cedb35615b3e5",
+    "phase16b/scores.json": "7395b8329c9680e94b3cd7b2d50b254a7125aa30dabedd3427dc254d104617ab",
+    "phase18/results.json": "ea39cae695726c8803108c8d4c8231bc3880a412a94a1e604b0ae6f29af21e2f",
+    "phase19/gate.json": "7196345236929adbe0a848b0d237c10c83ef664938f6100567d75abdedc07941",
+    "phase19b/feasibility.json": "09b2a1546a60f936ebdd35796d75ce18ab8504c90bdefb3601f230973a09b797",
+    "phase19b/rpo-positive-features.parquet": "f7e1bccfe00931ba827c0b5729b41c87c02c178354cc71f6df29ef5fab027348",
+    "phase19/INDEPENDENT_REVIEW_PACKET.json": "708cbfa62d3426f92c9e5348c2facfab25194909c8890510c68577d63c38a6dd",
+    "phase19b/desktop-review/PHASE_19B_BLINDED_CASES.json": "c2e5cdbe57ac2bfeb5b618b94a19213a9cd7bfbcac897ba17e09b3875caa01aa"
+  }
+}

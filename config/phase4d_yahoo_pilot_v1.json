@@ -1,0 +1,22 @@
+{
+  "version": "phase4d.yahoo-panel.v1",
+  "historical_end_exclusive": "2023-01-01",
+  "cases": [
+    {"symbol": "AAPL", "local_ticker": "AAPL", "start": "2020-08-19", "end": "2020-09-10", "reason": "forward_split", "expected_actions": [["split", "2020-08-31", 4]]},
+    {"symbol": "MSFT", "local_ticker": "MSFT", "start": "2021-11-08", "end": "2021-11-28", "reason": "missing_cash_dividend", "expected_actions": [["dividend", "2021-11-17", 0.62]]},
+    {"symbol": "GE", "local_ticker": "GE", "start": "2021-07-19", "end": "2021-08-17", "reason": "reverse_split", "expected_actions": [["split", "2021-08-02", 0.125]]},
+    {"symbol": "GRPN", "local_ticker": "GRPN", "start": "2020-06-05", "end": "2020-06-29", "reason": "reverse_split", "expected_actions": [["split", "2020-06-11", 0.05]]},
+    {"symbol": "IBM", "local_ticker": "IBM", "start": "2021-10-21", "end": "2021-11-17", "reason": "kyndryl_spinoff"},
+    {"symbol": "T", "local_ticker": "T", "start": "2022-03-24", "end": "2022-04-26", "reason": "warner_media_spinoff"},
+    {"symbol": "FB", "start": "2022-05-25", "end": "2022-06-22", "reason": "predecessor_ticker_transition"},
+    {"symbol": "BBWI", "local_ticker": "BBWI", "start": "2021-07-23", "end": "2021-08-19", "reason": "l_brands_ticker_spinoff"},
+    {"symbol": "TWTR", "start": "2022-10-03", "end": "2022-11-07", "reason": "cash_acquisition_delisting"},
+    {"symbol": "WORK", "start": "2021-07-01", "end": "2021-07-30", "reason": "stock_and_cash_acquisition"},
+    {"symbol": "HTZGQ", "start": "2021-06-11", "end": "2021-07-13", "reason": "retired_otc_common"},
+    {"symbol": "JCPNQ", "start": "2021-01-11", "end": "2021-02-13", "reason": "cancelled_otc_equity"},
+    {"symbol": "SIF", "local_ticker": "SIF", "start": "2020-01-01", "end": "2023-01-01", "reason": "small_cap_zero_volume_control"},
+    {"symbol": "KAI", "local_ticker": "KAI", "start": "2018-01-01", "end": "2023-01-01", "reason": "mid_cap_depth_control"},
+    {"symbol": "SPY", "local_ticker": "SPY", "start": "2013-01-01", "end": "2023-01-01", "reason": "benchmark_depth"},
+    {"symbol": "IWM", "local_ticker": "IWM", "start": "2013-01-01", "end": "2023-01-01", "reason": "benchmark_depth"}
+  ]
+}
